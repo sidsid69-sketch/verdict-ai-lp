@@ -1,0 +1,2768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VERDICT AI — Relationship Courtroom</title>
+  <meta name="description" content="Settle any couple fight in 10 seconds. Our unbiased AI Judge delivers an exact fault split, a savage courtroom roast, and a hilarious penalty." />
+
+  <!-- App-Like PWA & Home Screen Icon Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VERDICT AI" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#09090d" />
+
+  <!-- Inline SVG Scales-of-Justice Gold-on-Black App Icon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f3d27a'/%3E%3Cstop offset='50%25' stop-color='%23d4af37'/%3E%3Cstop offset='100%25' stop-color='%239e7f21'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%2309090d'/%3E%3Crect x='20' y='20' width='472' height='472' rx='96' fill='none' stroke='url(%23g)' stroke-width='12' opacity='0.65'/%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='18' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='256' y1='108' x2='256' y2='384'/%3E%3Cline x1='176' y1='384' x2='336' y2='384'/%3E%3Cline x1='132' y1='164' x2='380' y2='164'/%3E%3Cpath d='M132 164 L96 264 C96 292 168 292 168 264 Z'/%3E%3Cpath d='M380 164 L344 264 C344 292 416 292 416 264 Z'/%3E%3C/g%3E%3Ccircle cx='256' cy='108' r='16' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23f3d27a'/%3E%3Cstop offset='50%25' stop-color='%23d4af37'/%3E%3Cstop offset='100%25' stop-color='%239e7f21'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%2309090d'/%3E%3Crect x='20' y='20' width='472' height='472' rx='96' fill='none' stroke='url(%23g)' stroke-width='12' opacity='0.65'/%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='18' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='256' y1='108' x2='256' y2='384'/%3E%3Cline x1='176' y1='384' x2='336' y2='384'/%3E%3Cline x1='132' y1='164' x2='380' y2='164'/%3E%3Cpath d='M132 164 L96 264 C96 292 168 292 168 264 Z'/%3E%3Cpath d='M380 164 L344 264 C344 292 416 292 416 264 Z'/%3E%3C/g%3E%3Ccircle cx='256' cy='108' r='16' fill='url(%23g)'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph / Social Sharing Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VERDICT AI" />
+  <meta property="og:title" content="VERDICT AI — Relationship Courtroom" />
+  <meta property="og:description" content="Settle any couple fight in 10 seconds. Exact fault split, savage courtroom roast, and a hilarious penalty." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Multi-language SEO hreflang Tags -->
+  <link rel="alternate" hreflang="en" href="?lang=en" />
+  <link rel="alternate" hreflang="ja" href="?lang=ja" />
+  <link rel="alternate" hreflang="ko" href="?lang=ko" />
+  <link rel="alternate" hreflang="zh-Hans" href="?lang=zh-CN" />
+  <link rel="alternate" hreflang="zh-Hant" href="?lang=zh-TW" />
+  <link rel="alternate" hreflang="x-default" href="?lang=en" />
+
+  <!-- Pure Embedded CSS: Zero External Dependencies, Works Offline & in iOS Files -->
+  <style>
+    :root {
+      --bg: #09090d;
+      --surface: #13131b;
+      --surface-elevated: #1a1a25;
+      --border: rgba(255, 255, 255, 0.1);
+      --gold: #d4af37;
+      --gold-light: #f3d27a;
+      --gold-dark: #9e7f21;
+      --gold-border: rgba(212, 175, 55, 0.42);
+      --guilty: #ef4444;
+      --guilty-soft: rgba(239, 68, 68, 0.12);
+      --innocent: #3b82f6;
+      --text: #f4f4f7;
+      --text-muted: #a1a1b3;
+      --text-dim: #717185;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Apple SD Gothic Neo", "Malgun Gothic", "PingFang SC", "PingFang TC", "Microsoft YaHei", sans-serif;
+      --font-serif: Georgia, "Times New Roman", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Ambient Background Glows */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .glow-top {
+      position: absolute;
+      top: -160px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 680px;
+      height: 380px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0) 70%);
+    }
+
+    .glow-side {
+      position: absolute;
+      top: 38%;
+      right: -140px;
+      width: 420px;
+      height: 420px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(239, 68, 68, 0.08) 0%, rgba(239, 68, 68, 0) 70%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .text-gold-grad {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ==========================================
+       1. STICKY HEADER
+    =========================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 13, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px -4px rgba(212, 175, 55, 0.35);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      color: var(--gold-light);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #d4d4e0;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--gold-light);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Language Dropdown */
+    .lang-wrapper {
+      position: relative;
+    }
+
+    .lang-btn {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-light);
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .lang-btn:active {
+      transform: scale(0.96);
+    }
+
+    .lang-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 176px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      z-index: 60;
+    }
+
+    .lang-menu.open {
+      display: block;
+    }
+
+    .lang-option {
+      width: 100%;
+      min-height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+
+    .lang-option:hover {
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    .lang-option.active {
+      background: rgba(212, 175, 55, 0.22);
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .lang-code {
+      font-size: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 55%, var(--gold-dark) 100%);
+      color: #09090d;
+      font-weight: 800;
+      border-radius: 14px;
+      box-shadow: 0 0 28px -4px rgba(212, 175, 55, 0.4);
+      transition: filter 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-gold:active {
+      transform: scale(0.97);
+    }
+
+    .btn-header {
+      min-height: 42px;
+      padding: 0 14px;
+      font-size: 13px;
+      border-radius: 12px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      font-weight: 600;
+      border-radius: 14px;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: var(--gold);
+    }
+
+    .btn-outline:active {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================
+       2. HERO SECTION
+    =========================================== */
+    .hero {
+      padding: 44px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      text-align: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 36px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: #c8c8d6;
+      max-width: 540px;
+      margin: 0 auto 28px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn-lg {
+      min-height: 54px;
+      padding: 0 26px;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 20px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-check {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* Featured Verdict Card */
+    .card-frame {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .card-frame::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 28px;
+      background: linear-gradient(155deg, rgba(243, 210, 122, 0.5), rgba(239, 68, 68, 0.25), rgba(212, 175, 55, 0.35));
+      filter: blur(12px);
+      opacity: 0.6;
+      z-index: -1;
+    }
+
+    .verdict-card {
+      background: rgba(19, 19, 27, 0.94);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .vc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .vc-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vc-mini-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--gold-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .vc-badge-sound {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--gold-border);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .stamp {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 2px solid var(--guilty);
+      background: var(--guilty-soft);
+      color: var(--guilty);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transform: rotate(-2deg);
+      box-shadow: 0 0 18px -4px rgba(239, 68, 68, 0.45);
+      margin-bottom: 12px;
+    }
+
+    .stamp-both {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-light);
+      box-shadow: 0 0 18px -4px rgba(212, 175, 55, 0.45);
+    }
+
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: scale(1.55) rotate(-7deg); }
+      65% { opacity: 1; transform: scale(0.95) rotate(-2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-2deg); }
+    }
+
+    .stamp-animate {
+      animation: stampSlam 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .vc-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 22px;
+      line-height: 1.25;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+    }
+
+    .fault-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .label-left { color: var(--guilty); }
+    .label-right { color: var(--innocent); }
+
+    .fault-bar {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 16px;
+    }
+
+    .bar-left {
+      height: 100%;
+      background: linear-gradient(90deg, #ef4444, #fb7185);
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-right {
+      height: 100%;
+      background: linear-gradient(90deg, #60a5fa, #3b82f6);
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sides-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .side-box {
+      background: rgba(9, 9, 13, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .side-role {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .side-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.4;
+    }
+
+    .roast-box {
+      background: rgba(9, 9, 13, 0.9);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13px;
+      color: #e4e4ee;
+      margin-bottom: 14px;
+    }
+
+    .penalty-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .penalty-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .penalty-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: #ffffff;
+    }
+
+    .vc-quote {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================
+       3. SECTIONS COMMON
+    =========================================== */
+    .section {
+      padding: 72px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .section-alt {
+      background: rgba(19, 19, 27, 0.45);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 36px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 30px;
+      line-height: 1.2;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================
+       4. INTERACTIVE DEMO (8 CASES + RANDOM)
+    =========================================== */
+    .case-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .case-tab {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: #d4d4e0;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.18s;
+    }
+
+    .case-tab:hover {
+      border-color: var(--gold-border);
+      color: #ffffff;
+    }
+
+    .case-tab.active {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.16);
+      color: var(--gold-light);
+      font-weight: 700;
+      box-shadow: 0 0 20px -6px rgba(212, 175, 55, 0.45);
+    }
+
+    .btn-random {
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, rgba(243, 210, 122, 0.22), rgba(212, 175, 55, 0.08));
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 800;
+      transition: all 0.18s;
+    }
+
+    .btn-random:hover {
+      background: rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-random:active {
+      transform: scale(0.95);
+    }
+
+    .demo-card-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .demo-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .case-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .demo-cta-wrap {
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    /* ==========================================
+       5. HOW IT WORKS (3 STEPS)
+    =========================================== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      transition: border-color 0.2s;
+    }
+
+    .step-card:hover {
+      border-color: var(--gold-border);
+    }
+
+    .step-num {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--gold-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--gold-light);
+      margin-bottom: 18px;
+    }
+
+    .step-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 20px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================
+       6. FAQ ACCORDION
+    =========================================== */
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .faq-btn {
+      width: 100%;
+      min-height: 58px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .faq-btn:hover {
+      color: var(--gold-light);
+    }
+
+    .faq-icon {
+      color: var(--gold);
+      font-size: 22px;
+      font-weight: 300;
+      flex-shrink: 0;
+    }
+
+    .faq-body {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .faq-item.open .faq-body {
+      display: block;
+    }
+
+    /* ==========================================
+       7. FINAL CTA BANNER
+    =========================================== */
+    .cta-banner {
+      max-width: 760px;
+      margin: 0 auto;
+      background: linear-gradient(160deg, rgba(26, 26, 37, 0.95), rgba(13, 13, 20, 0.98));
+      border: 1px solid var(--gold-border);
+      border-radius: 28px;
+      padding: 40px 24px;
+      text-align: center;
+      box-shadow: 0 0 40px -10px rgba(212, 175, 55, 0.25);
+    }
+
+    .cta-banner h2 {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 28px;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .cta-banner p {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto 26px;
+    }
+
+    /* ==========================================
+       8. FOOTER & TOAST
+    =========================================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 44px 0 56px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .copy-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold-light);
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--gold);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.96);
+    }
+
+    .copy-badge {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(212, 175, 55, 0.15);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--gold);
+    }
+
+    .footer-langs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-langs button:hover {
+      color: var(--gold-light);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--surface-elevated);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================
+       RESPONSIVE BREAKPOINTS
+    =========================================== */
+    @media (min-width: 640px) {
+      .hero-title { font-size: 46px; }
+      .hero-ctas { flex-direction: row; justify-content: center; }
+      .btn-lg { width: auto; }
+      .section-title { font-size: 36px; }
+      .cta-banner { padding: 52px 40px; }
+      .cta-banner h2 { font-size: 34px; }
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav { display: flex; }
+      .hero { padding: 68px 0 96px; }
+      .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 48px; }
+      .hero-copy { text-align: left; }
+      .hero-title { font-size: 52px; }
+      .hero-sub { margin: 0 0 30px; }
+      .hero-ctas { justify-content: flex-start; }
+      .trust-row { justify-content: flex-start; }
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow-top"></div>
+    <div class="glow-side"></div>
+  </div>
+
+  <!-- ==========================================
+       1. STICKY HEADER
+  =========================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3d27a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="3" x2="12" y2="21"></line>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <path d="M4 7 L2 14 C2 16 6 16 6 14 Z"></path>
+            <path d="M20 7 L18 14 C18 16 22 16 22 14 Z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">VERDICT AI</div>
+          <div data-i18n="brandSubtitle" class="brand-sub">RELATIONSHIP COURTROOM</div>
+        </div>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#demo" data-i18n="navDemo">Live Demo</a>
+        <a href="#how-it-works" data-i18n="navHow">How It Works</a>
+        <a href="#faq" data-i18n="navFaq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-wrapper" id="lang-wrapper">
+          <button type="button" id="lang-btn" class="lang-btn" aria-haspopup="listbox" aria-expanded="false">
+            <span aria-hidden="true">🌐</span>
+            <span id="current-lang-label">EN</span>
+            <span aria-hidden="true" style="font-size:10px;opacity:0.7;">▾</span>
+          </button>
+
+          <div id="lang-menu" class="lang-menu" role="listbox">
+            <button type="button" class="lang-option" data-lang="en"><span>English</span><span class="lang-code">EN</span></button>
+            <button type="button" class="lang-option" data-lang="ja"><span>日本語</span><span class="lang-code">JA</span></button>
+            <button type="button" class="lang-option" data-lang="ko"><span>한국어</span><span class="lang-code">KO</span></button>
+            <button type="button" class="lang-option" data-lang="zh-CN"><span>简体中文</span><span class="lang-code">简体</span></button>
+            <button type="button" class="lang-option" data-lang="zh-TW"><span>繁體中文</span><span class="lang-code">繁體</span></button>
+          </div>
+        </div>
+
+        <a href="https://verdict-ai-global.vercel.app" data-verdict-link="true" data-i18n="navCta" class="btn-gold btn-header">
+          Start Case
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       2. HERO SECTION
+  =========================================== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="pill-badge">
+          <span aria-hidden="true">⚖️</span>
+          <span data-i18n="heroBadge">AI RELATIONSHIP COURTROOM</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-i18n="heroTitle1">Settle Any Couple Fight in </span><span data-i18n="heroTitleHighlight" class="text-gold-grad">10 Seconds.</span>
+        </h1>
+
+        <p data-i18n="heroSub" class="hero-sub">
+          Tell both sides of the story. Our unbiased, brutally honest AI Judge delivers an exact fault split, a savage courtroom roast, and a hilarious penalty.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="https://verdict-ai-global.vercel.app" data-verdict-link="true" class="btn-gold btn-lg">
+            <span data-i18n="heroCtaPrimary">Enter the AI Courtroom</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <button type="button" id="scroll-demo-btn" data-i18n="heroCtaSecondary" class="btn-outline btn-lg">
+            See Live Verdicts
+          </button>
+        </div>
+
+        <div class="trust-row">
+          <span class="trust-item"><span class="trust-check">✓</span> <span data-i18n="trust1">10-Second AI Verdict</span></span>
+          <span class="trust-item"><span class="trust-check">✓</span> <span data-i18n="trust2">100% Unbiased Judge</span></span>
+          <span class="trust-item"><span class="trust-check">✓</span> <span data-i18n="trust3">Shareable Story Card</span></span>
+        </div>
+      </div>
+
+      <!-- Featured Viral Verdict Card -->
+      <div class="card-frame">
+        <div class="verdict-card">
+          <div class="vc-top">
+            <div class="vc-brand">
+              <div class="vc-mini-icon" aria-hidden="true">⚖️</div>
+              <div>
+                <div class="brand-title" style="font-size:12px;">VERDICT AI</div>
+                <div data-i18n="brandSubtitle" class="brand-sub" style="font-size:8px;">RELATIONSHIP COURTROOM</div>
+              </div>
+            </div>
+            <div data-i18n="cardSound" class="vc-badge-sound">⚖️ OFFICIAL RULING</div>
+          </div>
+
+          <span data-i18n="heroCardStamp" class="stamp">BOYFRIEND — GUILTY</span>
+
+          <h2 data-i18n="heroCardTitle" class="vc-title">Archaeological Ex-Stalking Disaster</h2>
+
+          <div class="fault-labels">
+            <span data-i18n="heroCardLeftLabel" class="label-left">Boyfriend: 82%</span>
+            <span data-i18n="heroCardRightLabel" class="label-right">Girlfriend: 18%</span>
+          </div>
+          <div class="fault-bar">
+            <div class="bar-left" style="width: 82%;"></div>
+            <div class="bar-right" style="width: 18%;"></div>
+          </div>
+
+          <div class="sides-grid">
+            <div class="side-box">
+              <div data-i18n="heroCardSide1Role" class="side-role">Boyfriend</div>
+              <div data-i18n="heroCardSide1Text" class="side-text">Thumb slipped on history</div>
+            </div>
+            <div class="side-box">
+              <div data-i18n="heroCardSide2Role" class="side-role">Girlfriend</div>
+              <div data-i18n="heroCardSide2Text" class="side-text">Possessing basic pattern recognition</div>
+            </div>
+          </div>
+
+          <div class="roast-box">
+            <p data-i18n="heroCardRoast">
+              Liking a bikini photo from three weeks ago requires scrolling past at least twenty posts, meaning this wasn't a feed accident—it was a full archaeological expedition. Bro is out here speed-running singlehood over a digital double-tap.
+            </p>
+          </div>
+
+          <div class="penalty-box">
+            <div data-i18n="heroCardPenaltyLabel" class="penalty-label">PENALTY FOR BOYFRIEND</div>
+            <p data-i18n="heroCardPenaltyText" class="penalty-text">
+              Scroll through your camera roll and delete every screenshot older than your relationship like the FBI is watching.
+            </p>
+          </div>
+
+          <div data-i18n="heroCardQuote" class="vc-quote">"Bro went spelunking in the ex's feed."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       3. INTERACTIVE LIVE VERDICT DEMO (8 CASES)
+  =========================================== -->
+  <section id="demo" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span data-i18n="demoEyebrow" class="eyebrow">Interactive Preview</span>
+        <h2 data-i18n="demoHeading" class="section-title">See the AI Judge in Action</h2>
+        <p data-i18n="demoSub" class="section-sub">
+          Tap any real couple argument below to see how VERDICT AI breaks down the blame and hands out the penalty.
+        </p>
+      </div>
+
+      <div id="case-tabs" class="case-tabs" role="tablist">
+        <button type="button" class="case-tab" data-case="0"></button>
+        <button type="button" class="case-tab" data-case="1"></button>
+        <button type="button" class="case-tab" data-case="2"></button>
+        <button type="button" class="case-tab" data-case="3"></button>
+        <button type="button" class="case-tab" data-case="4"></button>
+        <button type="button" class="case-tab" data-case="5"></button>
+        <button type="button" class="case-tab" data-case="6"></button>
+        <button type="button" class="case-tab" data-case="7"></button>
+        <button type="button" id="random-case-btn" data-i18n="randomCaseBtn" class="btn-random">🎲 Random Case</button>
+      </div>
+
+      <div class="demo-card-wrap">
+        <div class="verdict-card">
+          <div class="demo-meta-row">
+            <span id="demo-stamp" class="stamp stamp-animate"></span>
+            <span id="demo-case-id" class="case-id"></span>
+          </div>
+
+          <h3 id="demo-title" class="vc-title" style="font-size:24px;"></h3>
+
+          <div class="fault-labels">
+            <span id="demo-left-label" class="label-left"></span>
+            <span id="demo-right-label" class="label-right"></span>
+          </div>
+          <div class="fault-bar">
+            <div id="demo-left-bar" class="bar-left" style="width: 82%;"></div>
+            <div id="demo-right-bar" class="bar-right" style="width: 18%;"></div>
+          </div>
+
+          <div class="sides-grid">
+            <div class="side-box">
+              <div id="demo-side1-role" class="side-role"></div>
+              <div id="demo-side1-text" class="side-text"></div>
+            </div>
+            <div class="side-box">
+              <div id="demo-side2-role" class="side-role"></div>
+              <div id="demo-side2-text" class="side-text"></div>
+            </div>
+          </div>
+
+          <div class="roast-box">
+            <p id="demo-roast"></p>
+          </div>
+
+          <div class="penalty-box">
+            <div id="demo-penalty-label" class="penalty-label"></div>
+            <p id="demo-penalty-text" class="penalty-text"></p>
+          </div>
+
+          <div id="demo-quote" class="vc-quote"></div>
+        </div>
+
+        <div class="demo-cta-wrap">
+          <a href="https://verdict-ai-global.vercel.app" data-verdict-link="true" class="btn-gold btn-lg">
+            <span data-i18n="demoCta">Judge Our Fight Now</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       4. HOW IT WORKS (3 STEPS)
+  =========================================== -->
+  <section id="how-it-works" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span data-i18n="howEyebrow" class="eyebrow">Simple &amp; Brutal</span>
+        <h2 data-i18n="howHeading" class="section-title">How the AI Courtroom Works</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3 data-i18n="step1Title" class="step-title">Tell Both Sides</h3>
+          <p data-i18n="step1Desc" class="step-desc">
+            Submit both sides of the argument in 15 seconds—no long forms, no therapy jargon. Just raw facts from both perspectives.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3 data-i18n="step2Title" class="step-title">AI Judge Analyzes</h3>
+          <p data-i18n="step2Desc" class="step-desc">
+            Our AI Judge slams the gavel with an exact fault percentage breakdown, a savage courtroom roast, and a hilarious penalty.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3 data-i18n="step3Title" class="step-title">Get Fault % &amp; Verdict</h3>
+          <p data-i18n="step3Desc" class="step-desc">
+            Save and share your official verdict card in one tap—ready for Instagram Stories, TikTok, or your group chat.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       5. FAQ ACCORDION (ZERO MONEY MENTIONS)
+  =========================================== -->
+  <section id="faq" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span data-i18n="faqEyebrow" class="eyebrow">Questions</span>
+        <h2 data-i18n="faqHeading" class="section-title">Frequently Asked Questions</h2>
+      </div>
+
+      <div id="faq-list" class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-btn" data-faq="0">
+            <span data-i18n="faq1Q">How does the AI Judge stay completely fair?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body" data-i18n="faq1A">
+            Our AI Judge evaluates both sides strictly on logic, accountability, and comedic fairness—it doesn't care who typed first, and it roasts boyfriends and girlfriends equally hard.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-btn" data-faq="1">
+            <span data-i18n="faq2Q">Is our argument kept private?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body" data-i18n="faq2A">
+            100%. Your arguments are processed solely to generate your verdict and are never published publicly unless you choose to share your Story Card yourself.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-btn" data-faq="2">
+            <span data-i18n="faq3Q">Which languages are supported?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body" data-i18n="faq3A">
+            VERDICT AI supports English, Japanese, Korean, Simplified Chinese, and Traditional Chinese. Switch anytime from the globe menu at the top.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-btn" data-faq="3">
+            <span data-i18n="faq4Q">Can I share the verdict with friends?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-body" data-i18n="faq4A">
+            Yes! Every verdict is formatted cleanly so you can save or screenshot it for Instagram Stories, TikTok, X, or your group chat.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       6. FINAL CTA BANNER
+  =========================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <span data-i18n="finalEyebrow" class="eyebrow">Court Is In Session</span>
+        <h2 data-i18n="finalHeading">Ready to Find Out Who's Actually Wrong?</h2>
+        <p data-i18n="finalSub">
+          Stop arguing in circles. Step into the AI Courtroom and get an unbiased verdict in 10 seconds.
+        </p>
+        <a href="https://verdict-ai-global.vercel.app" data-verdict-link="true" class="btn-gold btn-lg">
+          <span data-i18n="finalCta">Start Your Verdict Now</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       7. FOOTER + LOCALIZED SHARE LINK
+  =========================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <button type="button" id="copy-link-btn" class="copy-btn">
+        <span aria-hidden="true">🔗</span>
+        <span data-i18n="copyLinkBtn">Copy Localized Link</span>
+        <span id="copy-link-badge" class="copy-badge">?lang=en</span>
+      </button>
+
+      <div class="footer-langs">
+        <button type="button" data-footer-lang="en">EN</button>
+        <button type="button" data-footer-lang="ja">日本語</button>
+        <button type="button" data-footer-lang="ko">한국어</button>
+        <button type="button" data-footer-lang="zh-CN">简体中文</button>
+        <button type="button" data-footer-lang="zh-TW">繁體中文</button>
+      </div>
+
+      <p data-i18n="footerCopy" class="footer-copy">
+        © 2026 VERDICT AI • Relationship Courtroom. For entertainment purposes only.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==========================================
+       CLEAN VANILLA JAVASCRIPT (ALL 5 LANGUAGES)
+  =========================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      const VERDICT_SITE_URL = "https://verdict-ai-global.vercel.app";
+      const STORAGE_KEY = "verdict_ai_preferred_lang";
+
+      const langShortLabels = {
+        en: "EN",
+        ja: "日本語",
+        ko: "한국어",
+        "zh-CN": "简体",
+        "zh-TW": "繁體"
+      };
+
+      const i18n = {
+        en: {
+          metaTitle: "VERDICT AI — Relationship Courtroom",
+          brandSubtitle: "RELATIONSHIP COURTROOM",
+          navDemo: "Live Demo",
+          navHow: "How It Works",
+          navFaq: "FAQ",
+          navCta: "Start Case",
+          heroBadge: "AI RELATIONSHIP COURTROOM",
+          heroTitle1: "Settle Any Couple Fight in ",
+          heroTitleHighlight: "10 Seconds.",
+          heroSub: "Tell both sides of the story. Our unbiased, brutally honest AI Judge delivers an exact fault split, a savage courtroom roast, and a hilarious penalty.",
+          heroCtaPrimary: "Enter the AI Courtroom",
+          heroCtaSecondary: "See Live Verdicts",
+          trust1: "10-Second AI Verdict",
+          trust2: "100% Unbiased Judge",
+          trust3: "Shareable Story Card",
+          cardSound: "⚖️ OFFICIAL RULING",
+          heroCardStamp: "BOYFRIEND — GUILTY",
+          heroCardTitle: "Archaeological Ex-Stalking Disaster",
+          heroCardLeftLabel: "Boyfriend: 82%",
+          heroCardRightLabel: "Girlfriend: 18%",
+          heroCardSide1Role: "Boyfriend",
+          heroCardSide1Text: "Thumb slipped on history",
+          heroCardSide2Role: "Girlfriend",
+          heroCardSide2Text: "Possessing basic pattern recognition",
+          heroCardRoast: "Liking a bikini photo from three weeks ago requires scrolling past at least twenty posts, meaning this wasn't a feed accident—it was a full archaeological expedition. Bro is out here speed-running singlehood over a digital double-tap.",
+          heroCardPenaltyLabel: "PENALTY FOR BOYFRIEND",
+          heroCardPenaltyText: "Scroll through your camera roll and delete every screenshot older than your relationship like the FBI is watching.",
+          heroCardQuote: "\"Bro went spelunking in the ex's feed.\"",
+          demoEyebrow: "Interactive Preview",
+          demoHeading: "See the AI Judge in Action",
+          demoSub: "Tap any real couple argument below to see how VERDICT AI breaks down the blame and hands out the penalty.",
+          randomCaseBtn: "🎲 Random Case",
+          demoCta: "Judge Our Fight Now",
+          howEyebrow: "Simple & Brutal",
+          howHeading: "How the AI Courtroom Works",
+          step1Title: "Tell Both Sides",
+          step1Desc: "Submit both sides of the argument in 15 seconds—no long forms, no therapy jargon. Just raw facts from both perspectives.",
+          step2Title: "AI Judge Analyzes",
+          step2Desc: "Our AI Judge slams the gavel with an exact fault percentage breakdown, a savage courtroom roast, and a hilarious penalty.",
+          step3Title: "Get Fault % & Verdict",
+          step3Desc: "Save and share your official verdict card in one tap—ready for Instagram Stories, TikTok, or your group chat.",
+          faqEyebrow: "Questions",
+          faqHeading: "Frequently Asked Questions",
+          faq1Q: "How does the AI Judge stay completely fair?",
+          faq1A: "Our AI Judge evaluates both sides strictly on logic, accountability, and comedic fairness—it doesn't care who typed first, and it roasts boyfriends and girlfriends equally hard.",
+          faq2Q: "Is our argument kept private?",
+          faq2A: "100%. Your arguments are processed solely to generate your verdict and are never published publicly unless you choose to share your Story Card yourself.",
+          faq3Q: "Which languages are supported?",
+          faq3A: "VERDICT AI supports English, Japanese, Korean, Simplified Chinese, and Traditional Chinese. Switch anytime from the globe menu at the top.",
+          faq4Q: "Can I share the verdict with friends?",
+          faq4A: "Yes! Every verdict is formatted cleanly so you can save or screenshot it for Instagram Stories, TikTok, X, or your group chat.",
+          finalEyebrow: "Court Is In Session",
+          finalHeading: "Ready to Find Out Who's Actually Wrong?",
+          finalSub: "Stop arguing in circles. Step into the AI Courtroom and get an unbiased verdict in 10 seconds.",
+          finalCta: "Start Your Verdict Now",
+          copyLinkBtn: "Copy Localized Link",
+          copyToast: "Copied localized link!",
+          footerCopy: "© 2026 VERDICT AI • Relationship Courtroom. For entertainment purposes only.",
+          cases: [
+            {
+              tab: "👙 Ex's Bikini Photo",
+              caseId: "CASE #0419 • VERIFIED",
+              stamp: "BOYFRIEND — GUILTY",
+              both: false,
+              title: "Archaeological Ex-Stalking Disaster",
+              leftLabel: "Boyfriend: 82%",
+              rightLabel: "Girlfriend: 18%",
+              leftPct: 82,
+              rightPct: 18,
+              side1Role: "Boyfriend",
+              side1Text: "Thumb slipped on history",
+              side2Role: "Girlfriend",
+              side2Text: "Possessing basic pattern recognition",
+              roast: "Liking a bikini photo from three weeks ago requires scrolling past at least twenty posts, meaning this wasn't a feed accident—it was a full archaeological expedition. Bro is out here speed-running singlehood over a digital double-tap.",
+              penaltyLabel: "PENALTY FOR BOYFRIEND",
+              penaltyText: "Scroll through your camera roll and delete every screenshot older than your relationship like the FBI is watching.",
+              quote: "\"Bro went spelunking in the ex's feed.\""
+            },
+            {
+              tab: "📱 6h Left on Read",
+              caseId: "CASE #0892 • VERIFIED",
+              stamp: "BOYFRIEND — GUILTY",
+              both: false,
+              title: "The 6-Hour Ghosting Felony",
+              leftLabel: "Boyfriend: 78%",
+              rightLabel: "Girlfriend: 22%",
+              leftPct: 78,
+              rightPct: 22,
+              side1Role: "Boyfriend",
+              side1Text: "Was busy gaming with the boys",
+              side2Role: "Girlfriend",
+              side2Text: "Watched him post an Instagram Story 2 hours ago",
+              roast: "Claiming you had no time to text while actively posting memes to your Story is perjury in the first degree. Your thumbs worked fine—just not for her.",
+              penaltyLabel: "PENALTY FOR BOYFRIEND",
+              penaltyText: "Reply within 3 minutes for the next 48 hours and bring her favorite iced coffee tomorrow.",
+              quote: "\"Busy enough to ignore her, free enough to post a Story.\""
+            },
+            {
+              tab: "🍔 \"Anything\" Dinner",
+              caseId: "CASE #1104 • VERIFIED",
+              stamp: "GIRLFRIEND — GUILTY",
+              both: false,
+              title: "The 'Anything for Dinner' Trap",
+              leftLabel: "Girlfriend: 85%",
+              rightLabel: "Boyfriend: 15%",
+              leftPct: 85,
+              rightPct: 15,
+              side1Role: "Girlfriend",
+              side1Text: "Just wasn't in the mood for any of those",
+              side2Role: "Boyfriend",
+              side2Text: "Suggested 7 restaurants and got rejected 7 times",
+              roast: "Saying 'I don't care, you pick' and then vetoing seven consecutive options is psychological warfare disguised as indecisiveness.",
+              penaltyLabel: "PENALTY FOR GIRLFRIEND",
+              penaltyText: "You must pick the next 3 date-night spots with zero vetoes allowed.",
+              quote: "\"'Anything' never actually means anything.\""
+            },
+            {
+              tab: "🍟 \"Not Hungry\" Fries",
+              caseId: "CASE #1248 • VERIFIED",
+              stamp: "GIRLFRIEND — GUILTY",
+              both: false,
+              title: "Grand Theft French Fries",
+              leftLabel: "Girlfriend: 91%",
+              rightLabel: "Boyfriend: 9%",
+              leftPct: 91,
+              rightPct: 9,
+              side1Role: "Girlfriend",
+              side1Text: "Only took 'a couple' bites",
+              side2Role: "Boyfriend",
+              side2Text: "Asked twice if she wanted her own order",
+              roast: "Declining your own fries and then consuming 65% of his large order constitutes premeditated culinary robbery.",
+              penaltyLabel: "PENALTY FOR GIRLFRIEND",
+              penaltyText: "Next fast-food run, you order an extra large fry exclusively for him as reparations.",
+              quote: "\"She said 'just one' and left only salt.\""
+            },
+            {
+              tab: "📺 Netflix Betrayal",
+              caseId: "CASE #1530 • VERIFIED",
+              stamp: "BOYFRIEND — GUILTY",
+              both: false,
+              title: "Unauthorized Episode Streaming",
+              leftLabel: "Boyfriend: 94%",
+              rightLabel: "Girlfriend: 6%",
+              leftPct: 94,
+              rightPct: 6,
+              side1Role: "Boyfriend",
+              side1Text: "Auto-play started while I was half asleep",
+              side2Role: "Girlfriend",
+              side2Text: "Watched 3 episodes ahead of 'our' show",
+              roast: "Auto-play doesn't click 'Are you still watching?' twice. Watching 'our' show solo is emotional treason.",
+              penaltyLabel: "PENALTY FOR BOYFRIEND",
+              penaltyText: "Rewatch all 3 episodes with her and act genuinely shocked at every plot twist.",
+              quote: "\"Cheating on a shared Netflix queue is unforgivable.\""
+            },
+            {
+              tab: "🎂 Forgot Anniversary",
+              caseId: "CASE #1799 • VERIFIED",
+              stamp: "BOYFRIEND — GUILTY",
+              both: false,
+              title: "Catastrophic Calendar Failure",
+              leftLabel: "Boyfriend: 96%",
+              rightLabel: "Girlfriend: 4%",
+              leftPct: 96,
+              rightPct: 4,
+              side1Role: "Boyfriend",
+              side1Text: "Thought it was next Tuesday",
+              side2Role: "Girlfriend",
+              side2Text: "Dropped hints for two straight weeks",
+              roast: "Smartphones have calendars, reminders, and alarms. Missing the anniversary after 14 days of obvious hints is a maximum-security offense.",
+              penaltyLabel: "PENALTY FOR BOYFRIEND",
+              penaltyText: "Plan a full surprise make-up dinner this weekend—flowers, reservation, and handwritten apology card mandatory.",
+              quote: "\"96% guilty. The remaining 4% is just pity.\""
+            },
+            {
+              tab: "🌙 2AM \"Just a Friend\"",
+              caseId: "CASE #2014 • VERIFIED",
+              stamp: "BOYFRIEND — GUILTY",
+              both: false,
+              title: "Suspicious 2 AM Notification",
+              leftLabel: "Boyfriend: 88%",
+              rightLabel: "Girlfriend: 12%",
+              leftPct: 88,
+              rightPct: 12,
+              side1Role: "Boyfriend",
+              side1Text: "She just needed advice about her car",
+              side2Role: "Girlfriend",
+              side2Text: "Why is he a 24-hour roadside mechanic?",
+              roast: "Nobody texts for 'car advice' with three heart emojis at 2:14 AM. The court rejects the mechanic defense.",
+              penaltyLabel: "PENALTY FOR BOYFRIEND",
+              penaltyText: "Full transparency check and a strict 'no late-night mechanic' curfew.",
+              quote: "\"Roadside assistance closes earlier than this guy.\""
+            },
+            {
+              tab: "🧊 Silent Treatment",
+              caseId: "CASE #2550 • VERIFIED",
+              stamp: "BOTH — GUILTY",
+              both: true,
+              title: "Stubborn Silent Treatment Standoff",
+              leftLabel: "Boyfriend: 50%",
+              rightLabel: "Girlfriend: 50%",
+              leftPct: 50,
+              rightPct: 50,
+              side1Role: "Boyfriend",
+              side1Text: "Waiting for her to apologize first",
+              side2Role: "Girlfriend",
+              side2Text: "Waiting for him to apologize first",
+              roast: "Neither of you even remembers what started this fight 4 hours ago. You're both protecting your egos instead of your relationship.",
+              penaltyLabel: "PENALTY FOR BOTH",
+              penaltyText: "Both of you say 'I'm sorry, I love you' at the exact same time on the count of 3, then order pizza.",
+              quote: "\"Two egos enter, zero winners leave.\""
+            }
+          ]
+        },
+
+        ja: {
+          metaTitle: "VERDICT AI — カップル喧嘩AI法廷",
+          brandSubtitle: "カップル喧嘩AI法廷",
+          navDemo: "判決デモ",
+          navHow: "使い方",
+          navFaq: "よくある質問",
+          navCta: "今すぐ開廷",
+          heroBadge: "AI カップル法廷 • 喧嘩を10秒で決着",
+          heroTitle1: "カップルの喧嘩を",
+          heroTitleHighlight: "10秒で完全決着。",
+          heroSub: "お互いの言い分を入れるだけ。容赦なく公平なAI裁判官が、的確な有罪パーセンテージ・辛口判決・爆笑の罰ゲームを即座に言い渡します。",
+          heroCtaPrimary: "AI法廷で裁いてもらう",
+          heroCtaSecondary: "判決デモを見る",
+          trust1: "10秒で即座に判決",
+          trust2: "100%公平なAI裁判官",
+          trust3: "シェア用カード対応",
+          cardSound: "⚖️ 正式判決",
+          heroCardStamp: "彼氏 — 有罪",
+          heroCardTitle: "元カノ水着写真・考古学発掘事件",
+          heroCardLeftLabel: "彼氏の責任：82%",
+          heroCardRightLabel: "彼女の責任：18%",
+          heroCardSide1Role: "彼氏の言い分",
+          heroCardSide1Text: "過去の投稿で親指が滑っただけ",
+          heroCardSide2Role: "彼女の主張",
+          heroCardSide2Text: "人並みの観察力を持っているだけ",
+          heroCardRoast: "3週間前の元カノの水着写真にいいねするには、最低20投稿以上さかのぼる必要がある。これは「うっかり」ではない、立派な考古学の発掘調査だ。指一本のダブルタップで破局RTAを走っている。",
+          heroCardPenaltyLabel: "彼氏への罰ゲーム",
+          heroCardPenaltyText: "FBIに見張られているつもりで、今すぐカメラロールを開き付き合う前のスクショを全消去せよ。",
+          heroCardQuote: "「元カノのタイムラインで洞窟探検してた男。」",
+          demoEyebrow: "インタラクティブ体験",
+          demoHeading: "AI裁判官のリアル判決を見る",
+          demoSub: "下のよくあるカップル喧嘩をタップして、VERDICT AIの辛口な有罪判定と罰ゲームをチェック。",
+          randomCaseBtn: "🎲 ランダム事件",
+          demoCta: "自分たちの喧嘩を裁く",
+          howEyebrow: "シンプル＆辛口",
+          howHeading: "AI法廷の使い方（3ステップ）",
+          step1Title: "お互いの言い分を入力",
+          step1Desc: "15秒でサクッと入力完了。難しい質問は一切なし、二人のリアルな主張をそのまま提出。",
+          step2Title: "AI裁判官が徹底分析",
+          step2Desc: "AI裁判官が木槌を叩き、1%刻みの責任割合・鋭いツッコミ判決・爆笑罰ゲームを言い渡します。",
+          step3Title: "責任割合＆判決をゲット",
+          step3Desc: "判決カードを保存して、InstagramストーリーやTikTok、LINEですぐシェアできます。",
+          faqEyebrow: "よくある質問",
+          faqHeading: "開廷前のQ&A",
+          faq1Q: "AI裁判官は本当に公平ですか？",
+          faq1A: "はい。どちらが先に入力したかに関係なく、論理と事実だけで判断します。彼氏にも彼女にも容赦なく平等にツッコミを入れます。",
+          faq2Q: "入力した喧嘩の内容は秘密にされますか？",
+          faq2A: "100%秘密です。入力内容は判決を作るためだけに使われ、自分でシェアしない限り外部に公開されることはありません。",
+          faq3Q: "どの言語に対応していますか？",
+          faq3A: "日本語・英語・韓国語・中国語（簡体字・繁体字）の全5言語に対応しています。画面右上の🌐メニューからいつでも切り替えられます。",
+          faq4Q: "判決結果は友達にシェアできますか？",
+          faq4A: "もちろんです！Instagramストーリー、TikTok、X、LINEなどにそのまま貼れる見やすい判決カード形式で表示されます。",
+          finalEyebrow: "ただいま開廷中",
+          finalHeading: "本当に悪いのはどっちか、今すぐ決着をつけよう",
+          finalSub: "平行線の言い合いはもう終わり。AI法廷に入って10秒で公平な判決を受け取ろう。",
+          finalCta: "今すぐ判決をもらう",
+          copyLinkBtn: "日本語リンクをコピー",
+          copyToast: "日本語リンクをコピーしました！",
+          footerCopy: "© 2026 VERDICT AI • Relationship Courtroom. エンタメ目的のサービスです。",
+          cases: [
+            {
+              tab: "👙 元カノの水着写真",
+              caseId: "事件番号 #0419 • 判決確定",
+              stamp: "彼氏 — 有罪",
+              both: false,
+              title: "元カノ水着写真・考古学発掘事件",
+              leftLabel: "彼氏の責任：82%",
+              rightLabel: "彼女の責任：18%",
+              leftPct: 82,
+              rightPct: 18,
+              side1Role: "彼氏の言い分",
+              side1Text: "過去の投稿で親指が滑っただけ",
+              side2Role: "彼女の主張",
+              side2Text: "人並みの観察力を持っているだけ",
+              roast: "3週間前の元カノの水着写真にいいねするには、最低20投稿以上さかのぼる必要がある。これは「うっかり」ではない、立派な考古学の発掘調査だ。指一本のダブルタップで破局RTAを走っている。",
+              penaltyLabel: "彼氏への罰ゲーム",
+              penaltyText: "FBIに見張られているつもりで、今すぐカメラロールを開き付き合う前のスクショを全消去せよ。",
+              quote: "「元カノのタイムラインで洞窟探検してた男。」"
+            },
+            {
+              tab: "📱 既読スルー6時間",
+              caseId: "事件番号 #0892 • 判決確定",
+              stamp: "彼氏 — 有罪",
+              both: false,
+              title: "6時間既読スルー重罪事件",
+              leftLabel: "彼氏の責任：78%",
+              rightLabel: "彼女の責任：22%",
+              leftPct: 78,
+              rightPct: 22,
+              side1Role: "彼氏の言い分",
+              side1Text: "男友達とゲームで忙しかった",
+              side2Role: "彼女の主張",
+              side2Text: "2時間前にインスタのストーリー上げてたの見た",
+              roast: "「返信する時間がなかった」と主張しながらインスタのストーリーにミームを投稿していたのは第一級偽証罪だ。親指は元気だった、彼女以外には。",
+              penaltyLabel: "彼氏への罰ゲーム",
+              penaltyText: "これから48時間は3分以内に返信し、明日は彼女のお気に入りのアイスコーヒーを差し入れすること。",
+              quote: "「彼女を無視するほど忙しいのに、ストーリーは上げる余裕あり。」"
+            },
+            {
+              tab: "🍔 「何でもいい」論争",
+              caseId: "事件番号 #1104 • 判決確定",
+              stamp: "彼女 — 有罪",
+              both: false,
+              title: "「何でもいい」連続却下トラップ事件",
+              leftLabel: "彼女の責任：85%",
+              rightLabel: "彼氏の責任：15%",
+              leftPct: 85,
+              rightPct: 15,
+              side1Role: "彼女の言い分",
+              side1Text: "どれも今の気分じゃなかっただけ",
+              side2Role: "彼氏の主張",
+              side2Text: "7軒提案して7回連続で却下された",
+              roast: "「何でもいいよ、選んで」と言っておきながら7軒連続で却下するのは、優柔不断の皮をかぶった心理戦である。",
+              penaltyLabel: "彼女への罰ゲーム",
+              penaltyText: "次の3回のデートのお店はすべて自分が決めること。却下権はゼロ。",
+              quote: "「『何でもいい』が本当に何でもいいことは一度もない。」"
+            },
+            {
+              tab: "🍟 「お腹空いてない」",
+              caseId: "事件番号 #1248 • 判決確定",
+              stamp: "彼女 — 有罪",
+              both: false,
+              title: "フライドポテト強盗事件",
+              leftLabel: "彼女の責任：91%",
+              rightLabel: "彼氏の責任：9%",
+              leftPct: 91,
+              rightPct: 9,
+              side1Role: "彼女の言い分",
+              side1Text: "ほんの「二、三口」もらっただけ",
+              side2Role: "彼氏の主張",
+              side2Text: "自分の分いるか2回も確認した",
+              roast: "自分のポテトを断っておきながら彼氏のLサイズを65%食べ尽くす行為は、計画的なグルメ強盗罪に該当する。",
+              penaltyLabel: "彼女への罰ゲーム",
+              penaltyText: "次のファストフードでは彼氏専用のLサイズポテトを一番に差し出すこと。",
+              quote: "「『1本だけ』と言って塩だけ残した。」"
+            },
+            {
+              tab: "📺 ネトフリ裏切り",
+              caseId: "事件番号 #1530 • 判決確定",
+              stamp: "彼氏 — 有罪",
+              both: false,
+              title: "無断エピソード先走り事件",
+              leftLabel: "彼氏の責任：94%",
+              rightLabel: "彼女の責任：6%",
+              leftPct: 94,
+              rightPct: 6,
+              side1Role: "彼氏の言い分",
+              side1Text: "寝落ちしかけて自動再生されただけ",
+              side2Role: "彼女の主張",
+              side2Text: "2人で見てるドラマを3話も先に見られた",
+              roast: "自動再生は「視聴を続けますか？」を2回も押してくれない。2人のドラマを1人で先に見るのは感情的反逆罪だ。",
+              penaltyLabel: "彼氏への罰ゲーム",
+              penaltyText: "彼女と3話分を見直し、すべてのどんでん返しで初見のように本気で驚くこと。",
+              quote: "「共有ネトフリでの浮気は万死に値する。」"
+            },
+            {
+              tab: "🎂 記念日忘れ",
+              caseId: "事件番号 #1799 • 判決確定",
+              stamp: "彼氏 — 有罪",
+              both: false,
+              title: "壊滅的カレンダー管理ミス事件",
+              leftLabel: "彼氏の責任：96%",
+              rightLabel: "彼女の責任：4%",
+              leftPct: 96,
+              rightPct: 4,
+              side1Role: "彼氏の言い分",
+              side1Text: "来週の火曜日だと思ってた",
+              side2Role: "彼女の主張",
+              side2Text: "2週間前からずっとヒント出してた",
+              roast: "スマホにはカレンダーもリマインダーもアラームもある。14日間もわかりやすいヒントが出たのに忘れるのは厳重処罰レベルだ。",
+              penaltyLabel: "彼氏への罰ゲーム",
+              penaltyText: "今週末にサプライズのお詫びディナーを企画せよ。花束・予約・手書きの謝罪カード必須。",
+              quote: "「96%有罪。残りの4%はただの同情。」"
+            },
+            {
+              tab: "🌙 深夜2時の「ただの友達」",
+              caseId: "事件番号 #2014 • 判決確定",
+              stamp: "彼氏 — 有罪",
+              both: false,
+              title: "怪しすぎる深夜2時の通知事件",
+              leftLabel: "彼氏の責任：88%",
+              rightLabel: "彼女の責任：12%",
+              leftPct: 88,
+              rightPct: 12,
+              side1Role: "彼氏の言い分",
+              side1Text: "車の相談をしてきただけ",
+              side2Role: "彼女の主張",
+              side2Text: "いつから24時間営業の整備士になったの？",
+              roast: "深夜2時14分にハート絵文字3つ付きで「車の相談」をする人間は存在しない。当法廷は整備士弁明を却下する。",
+              penaltyLabel: "彼氏への罰ゲーム",
+              penaltyText: "完全な透明性チェックと、厳格な「深夜整備士禁止令」を言い渡す。",
+              quote: "「JAFより深夜対応が手厚い男。」"
+            },
+            {
+              tab: "🧊 意地の冷戦 (50/50)",
+              caseId: "事件番号 #2550 • 判決確定",
+              stamp: "両方 — 有罪",
+              both: true,
+              title: "頑固者同士の仁義なき冷戦事件",
+              leftLabel: "彼氏の責任：50%",
+              rightLabel: "彼女の責任：50%",
+              leftPct: 50,
+              rightPct: 50,
+              side1Role: "彼氏の言い分",
+              side1Text: "彼女が先に謝るのを待っている",
+              side2Role: "彼女の主張",
+              side2Text: "彼氏が先に謝るのを待っている",
+              roast: "4時間前に何で喧嘩が始まったのか2人とも覚えていない。2人とも関係ではなく自分のプライドを守っているだけだ。",
+              penaltyLabel: "両者への罰ゲーム",
+              penaltyText: "3カウントで同時に「ごめんね、大好きだよ」と言い合い、そのままピザを注文せよ。",
+              quote: "「2つのプライドがぶつかり、勝者はゼロ。」"
+            }
+          ]
+        },
+
+        ko: {
+          metaTitle: "VERDICT AI — 연애 재판소 • AI 판사",
+          brandSubtitle: "연애 재판소 • AI 판사",
+          navDemo: "판결 데모",
+          navHow: "이용 방법",
+          navFaq: "자주 묻는 질문",
+          navCta: "재판 시작",
+          heroBadge: "AI 연애 재판소 • 커플 싸움 10초 종결",
+          heroTitle1: "커플 싸움, ",
+          heroTitleHighlight: "10초 만에 종결.",
+          heroSub: "양쪽 입장을 그대로 적어주세요. 편파 없는 냉철한 AI 판사가 정확한 과실 비율, 팩폭 판결문, 웃긴 벌칙까지 한 번에 내려드립니다.",
+          heroCtaPrimary: "AI 재판소 입장하기",
+          heroCtaSecondary: "판결 데모 보기",
+          trust1: "10초 즉시 판결",
+          trust2: "100% 공정한 AI 판사",
+          trust3: "스토리 카드 공유",
+          cardSound: "⚖️ 공식 판결",
+          heroCardStamp: "남자친구 — 유죄",
+          heroCardTitle: "전여친 비키니 사진 고고학 발굴 사건",
+          heroCardLeftLabel: "남자친구 과실: 82%",
+          heroCardRightLabel: "여자친구 과실: 18%",
+          heroCardSide1Role: "남자친구 변명",
+          heroCardSide1Text: "스크롤하다 손가락이 미끄러짐",
+          heroCardSide2Role: "여자친구 주장",
+          heroCardSide2Text: "기본적인 눈치와 추리력 보유",
+          heroCardRoast: "3주 전 전여친의 비키니 사진에 좋아요를 누르려면 최소 20개 이상의 게시물을 내려야 합니다. 이건 실수가 아니라 본격적인 고고학 발굴 작업입니다. 더블탭 한 번으로 솔로 스피드런 중이시네요.",
+          heroCardPenaltyLabel: "남자친구 벌칙",
+          heroCardPenaltyText: "FBI가 지켜본다는 생각으로 지금 당장 갤러리를 열어 연애 시작 전 스크린샷을 전부 삭제하세요.",
+          heroCardQuote: "“전여친 피드에서 동굴 탐험하던 남자.”",
+          demoEyebrow: "인터랙티브 미리보기",
+          demoHeading: "AI 판사의 실제 판결 보기",
+          demoSub: "아래 실제 커플 싸움 사례를 눌러 VERDICT AI의 과실 비율과 벌칙을 확인해 보세요.",
+          randomCaseBtn: "🎲 랜덤 사건",
+          demoCta: "우리 싸움 판결받기",
+          howEyebrow: "간단하지만 매운맛",
+          howHeading: "AI 연애 재판소 이용 방법",
+          step1Title: "양쪽 입장 입력",
+          step1Desc: "15초 만에 끝. 복잡한 질문 없이 서로의 억울함과 변명을 그대로 적어주세요.",
+          step2Title: "AI 판사의 팩폭 분석",
+          step2Desc: "AI 판사가 망치를 두드리며 1% 단위의 과실 비율, 사이다 판결문, 맞춤 벌칙을 선고합니다.",
+          step3Title: "과실 % & 판결 확인",
+          step3Desc: "판결 카드를 저장해 인스타그램, 카카오톡, 틱톡에 바로 공유하세요.",
+          faqEyebrow: "궁금한 점",
+          faqHeading: "자주 묻는 질문",
+          faq1Q: "AI 판사는 정말 공정한가요?",
+          faq1A: "네! 누가 먼저 입력했는지 상관없이 오직 논리와 사실만으로 판단하며, 남자친구와 여자친구 모두에게 똑같이 매운맛 팩폭을 날립니다.",
+          faq2Q: "입력한 싸움 내용은 비밀이 보장되나요?",
+          faq2A: "100% 보장됩니다. 입력 내용은 판결 생성에만 사용되며, 본인이 직접 공유하지 않는 한 절대 외부에 공개되지 않습니다.",
+          faq3Q: "어떤 언어를 지원하나요?",
+          faq3A: "한국어, 영어, 일본어, 중국어(간체/번체) 총 5개 언어를 지원합니다. 상단 🌐 메뉴에서 언제든 전환할 수 있습니다.",
+          faq4Q: "판결 결과를 친구들과 공유할 수 있나요?",
+          faq4A: "물론이죠! 모든 판결은 인스타그램 스토리, 카카오톡, 틱톡에 바로 올리기 좋게 깔끔한 카드 형태로 제공됩니다.",
+          finalEyebrow: "재판 개정 중",
+          finalHeading: "진짜 잘못한 사람이 누구인지 확인해 볼까요?",
+          finalSub: "끝없는 말다툼은 이제 그만. AI 재판소에 들어가 10초 만에 공정한 판결을 받아보세요.",
+          finalCta: "지금 판결 시작하기",
+          copyLinkBtn: "한국어 링크 복사",
+          copyToast: "한국어 링크가 복사되었습니다!",
+          footerCopy: "© 2026 VERDICT AI • Relationship Courtroom. 엔터테인먼트 목적의 서비스입니다.",
+          cases: [
+            {
+              tab: "👙 전여친 비키니 사진",
+              caseId: "사건 #0419 • 판결 확정",
+              stamp: "남자친구 — 유죄",
+              both: false,
+              title: "전여친 비키니 사진 고고학 발굴 사건",
+              leftLabel: "남자친구 과실: 82%",
+              rightLabel: "여자친구 과실: 18%",
+              leftPct: 82,
+              rightPct: 18,
+              side1Role: "남자친구 변명",
+              side1Text: "스크롤하다 손가락이 미끄러짐",
+              side2Role: "여자친구 주장",
+              side2Text: "기본적인 눈치와 추리력 보유",
+              roast: "3주 전 전여친의 비키니 사진에 좋아요를 누르려면 최소 20개 이상의 게시물을 내려야 합니다. 이건 실수가 아니라 본격적인 고고학 발굴 작업입니다. 더블탭 한 번으로 솔로 스피드런 중이시네요.",
+              penaltyLabel: "남자친구 벌칙",
+              penaltyText: "FBI가 지켜본다는 생각으로 지금 당장 갤러리를 열어 연애 시작 전 스크린샷을 전부 삭제하세요.",
+              quote: "“전여친 피드에서 동굴 탐험하던 남자.”"
+            },
+            {
+              tab: "📱 6시간 읽씹 사건",
+              caseId: "사건 #0892 • 판결 확정",
+              stamp: "남자친구 — 유죄",
+              both: false,
+              title: "6시간 잠수 중범죄 사건",
+              leftLabel: "남자친구 과실: 78%",
+              rightLabel: "여자친구 과실: 22%",
+              leftPct: 78,
+              rightPct: 22,
+              side1Role: "남자친구 변명",
+              side1Text: "친구들이랑 게임하느라 바빴음",
+              side2Role: "여자친구 주장",
+              side2Text: "2시간 전에 인스타 스토리 올린 거 봄",
+              roast: "‘답장할 시간이 없었다’고 주장하면서 인스타 스토리에 밈을 올린 건 명백한 1급 위증죄입니다. 엄지손가락은 멀쩡했네요, 그녀 빼고요.",
+              penaltyLabel: "남자친구 벌칙",
+              penaltyText: "앞으로 48시간 동안 3분 안에 칼답하고, 내일 여자친구가 좋아하는 아이스 커피를 챙겨주세요.",
+              quote: "“답장할 시간은 없는데 스토리 올릴 시간은 있음.”"
+            },
+            {
+              tab: "🍔 “아무거나” 함정",
+              caseId: "사건 #1104 • 판결 확정",
+              stamp: "여자친구 — 유죄",
+              both: false,
+              title: "‘아무거나’ 7연속 거절 함정 사건",
+              leftLabel: "여자친구 과실: 85%",
+              rightLabel: "남자친구 과실: 15%",
+              leftPct: 85,
+              rightPct: 15,
+              side1Role: "여자친구 변명",
+              side1Text: "딱히 그 메뉴들이 안 당겼을 뿐",
+              side2Role: "남자친구 주장",
+              side2Text: "식당 7곳을 추천했는데 7번 다 거절당함",
+              roast: "‘아무거나 괜찮아, 네가 골라’ 해놓고 7곳을 연속 기각하는 건 결정장애로 위장한 심리전입니다.",
+              penaltyLabel: "여자친구 벌칙",
+              penaltyText: "다음 3번의 데이트 식당은 직접 골라야 하며 거절권은 없습니다.",
+              quote: "“‘아무거나’가 진짜 아무거나인 적은 없다.”"
+            },
+            {
+              tab: "🍟 “나 안 배고파” 감튀",
+              caseId: "사건 #1248 • 판결 확정",
+              stamp: "여자친구 — 유죄",
+              both: false,
+              title: "감자튀김 특수절도 사건",
+              leftLabel: "여자친구 과실: 91%",
+              rightLabel: "남자친구 과실: 9%",
+              leftPct: 91,
+              rightPct: 9,
+              side1Role: "여자친구 변명",
+              side1Text: "딱 ‘두어 입’만 뺏어 먹었음",
+              side2Role: "남자친구 주장",
+              side2Text: "따로 시킬 거냐고 두 번이나 물어봄",
+              roast: "본인 몫을 거절해놓고 남자친구 라지 사이즈의 65%를 먹어치운 건 계획적인 미식 강도죄에 해당합니다.",
+              penaltyLabel: "여자친구 벌칙",
+              penaltyText: "다음 패스트푸드 방문 시 남자친구 전용 라지 감자튀김을 따로 챙겨주세요.",
+              quote: "“‘한 개만’이라더니 소금만 남겨둠.”"
+            },
+            {
+              tab: "📺 넷플릭스 배신",
+              caseId: "사건 #1530 • 판결 확정",
+              stamp: "남자친구 — 유죄",
+              both: false,
+              title: "무단 에피소드 선행 시청 사건",
+              leftLabel: "남자친구 과실: 94%",
+              rightLabel: "여자친구 과실: 6%",
+              leftPct: 94,
+              rightPct: 6,
+              side1Role: "남자친구 변명",
+              side1Text: "비몽사몽인데 자동 재생돼 버림",
+              side2Role: "여자친구 주장",
+              side2Text: "‘같이 보던 드라마’를 3화나 먼저 봄",
+              roast: "자동 재생은 ‘계속 시청하시겠습니까?’를 두 번이나 눌러주지 않습니다. 같이 보던 드라마를 혼자 보는 건 감정적 반역죄입니다.",
+              penaltyLabel: "남자친구 벌칙",
+              penaltyText: "여자친구와 3화를 다시 보면서 모든 반전마다 처음 보는 것처럼 진심으로 놀라세요.",
+              quote: "“공유 넷플릭스 바람은 용서할 수 없다.”"
+            },
+            {
+              tab: "🎂 기념일 망각",
+              caseId: "사건 #1799 • 판결 확정",
+              stamp: "남자친구 — 유죄",
+              both: false,
+              title: "재앙적 캘린더 관리 실패 사건",
+              leftLabel: "남자친구 과실: 96%",
+              rightLabel: "여자친구 과실: 4%",
+              leftPct: 96,
+              rightPct: 4,
+              side1Role: "남자친구 변명",
+              side1Text: "다음 주 화요일인 줄 알았음",
+              side2Role: "여자친구 주장",
+              side2Text: "2주 내내 대놓고 힌트를 줬음",
+              roast: "스마트폰에는 캘린더, 알림, 알람이 다 있습니다. 14일 동안 뻔한 힌트를 받고도 기념일을 잊은 건 중범죄입니다.",
+              penaltyLabel: "남자친구 벌칙",
+              penaltyText: "이번 주말 서프라이즈 만회 디너를 풀코스로 준비하세요. 꽃다발, 예약, 손편지 사과문 필수.",
+              quote: "“96% 유죄. 나머지 4%는 그저 동정심.”"
+            },
+            {
+              tab: "🌙 새벽 2시 “그냥 친구”",
+              caseId: "사건 #2014 • 판결 확정",
+              stamp: "남자친구 — 유죄",
+              both: false,
+              title: "수상한 새벽 2시 알림 사건",
+              leftLabel: "남자친구 과실: 88%",
+              rightLabel: "여자친구 과실: 12%",
+              leftPct: 88,
+              rightPct: 12,
+              side1Role: "남자친구 변명",
+              side1Text: "차 문제로 조언만 구했을 뿐",
+              side2Role: "여자친구 주장",
+              side2Text: "언제부터 24시간 출동 정비사였음?",
+              roast: "새벽 2시 14분에 하트 이모티콘 3개를 붙여 ‘차 조언’을 구하는 사람은 없습니다. 법원은 정비사 변명을 기각합니다.",
+              penaltyLabel: "남자친구 벌칙",
+              penaltyText: "완전한 투명성 점검과 엄격한 ‘심야 정비사 통금령’을 선고합니다.",
+              quote: "“긴급출동 서비스보다 늦게까지 영업하는 남자.”"
+            },
+            {
+              tab: "🧊 자존심 냉전 (50/50)",
+              caseId: "사건 #2550 • 판결 확정",
+              stamp: "쌍방 — 유죄",
+              both: true,
+              title: "고집불통 쌍방 냉전 대치 사건",
+              leftLabel: "남자친구 과실: 50%",
+              rightLabel: "여자친구 과실: 50%",
+              leftPct: 50,
+              rightPct: 50,
+              side1Role: "남자친구 변명",
+              side1Text: "여자친구가 먼저 사과하길 기다리는 중",
+              side2Role: "여자친구 주장",
+              side2Text: "남자친구가 먼저 사과하길 기다리는 중",
+              roast: "4시간 전에 왜 싸우기 시작했는지 둘 다 기억조차 못 합니다. 연애가 아니라 각자의 자존심만 지키고 있네요.",
+              penaltyLabel: "쌍방 벌칙",
+              penaltyText: "셋을 세고 동시에 ‘미안해, 사랑해’라고 말한 뒤 바로 피자를 시켜 드세요.",
+              quote: "“자존심 둘이 붙어 승자는 제로.”"
+            }
+          ]
+        },
+
+        "zh-CN": {
+          metaTitle: "VERDICT AI — 恋爱大法官 • 情感法庭",
+          brandSubtitle: "恋爱大法官 • 情感法庭",
+          navDemo: "现场案例",
+          navHow: "怎么玩",
+          navFaq: "常见问题",
+          navCta: "立即开庭",
+          heroBadge: "AI 恋爱法庭 • 专治情侣吵架",
+          heroTitle1: "10秒终结情侣吵架，",
+          heroTitleHighlight: "AI大法官当场宣判。",
+          heroSub: "各执一词吵不完？把双方经过交给毒舌又公正的AI法官，10秒给出精准责任比例、犀利法庭锐评和爆笑惩罚。",
+          heroCtaPrimary: "进入 AI 恋爱法庭",
+          heroCtaSecondary: "查看爆笑判例",
+          trust1: "10秒即时宣判",
+          trust2: "100% 公正裁决",
+          trust3: "一键生成判决卡片",
+          cardSound: "⚖️ 官方判决",
+          heroCardStamp: "男方 — 有罪",
+          heroCardTitle: "考古级前任主页翻旧账惨案",
+          heroCardLeftLabel: "男方责任：82%",
+          heroCardRightLabel: "女方责任：18%",
+          heroCardSide1Role: "男方辩词",
+          heroCardSide1Text: "手滑误触历史动态",
+          heroCardSide2Role: "女方指控",
+          heroCardSide2Text: "具备基本的福尔摩斯直觉",
+          heroCardRoast: "给三周前的前任比基尼照点赞，至少得往下划过20条动态。这根本不是刷信息流意外，而是一场蓄谋已久的考古发掘行动。哥们为了一个双击，正在速通单身结局。",
+          heroCardPenaltyLabel: "对男方的法庭惩罚",
+          heroCardPenaltyText: "立刻翻开手机相册，像被FBI盯着一样，把所有比这段恋情还老的旧截图全部删干净。",
+          heroCardQuote: "“兄弟这是在前任主页里搞深度洞穴探险呢。”",
+          demoEyebrow: "互动庭审演示",
+          demoHeading: "看看 AI 法官怎么判",
+          demoSub: "点击下方真实情侣吵架案例，体验 VERDICT AI 的精准分锅与毒舌判决。",
+          randomCaseBtn: "🎲 随机抽案",
+          demoCta: "立即裁决我们的吵架",
+          howEyebrow: "简单又扎心",
+          howHeading: "AI 恋爱法庭开庭三步走",
+          step1Title: "双方陈述",
+          step1Desc: "15秒输入吵架经过，不用写小作文，直接把双方的委屈和借口原样端上法庭。",
+          step2Title: "AI 法官落槌分析",
+          step2Desc: "AI 法官当场敲槌，给出精确到1%的责任比例、一针见血的法庭锐评和专属惩罚。",
+          step3Title: "获取责任比例与判决",
+          step3Desc: "一键保存高颜值判决卡片，直接发小红书、微信朋友圈或抖音。",
+          faqEyebrow: "常见问题",
+          faqHeading: "开庭前你可能想问",
+          faq1Q: "AI 法官真的公正不偏心吗？",
+          faq1A: "绝对公正。AI 法官只看逻辑、双标程度和事实本身，不管谁先告状，男女双方都会被一视同仁地精准吐槽。",
+          faq2Q: "我们的吵架内容会保密吗？",
+          faq2A: "100% 保密。你们提交的文字仅用于当场生成判决结果，除非你自己主动保存分享判决卡片，否则绝不会公开。",
+          faq3Q: "支持哪些语言？",
+          faq3A: "支持简体中文、繁体中文、英语、日语和韩语共5种语言，随时可在顶部🌐菜单中切换。",
+          faq4Q: "判决结果可以分享给朋友吗？",
+          faq4A: "当然可以！每次宣判都会生成竖屏高颜值判决卡片，方便直接发小红书、微信或抖音。",
+          finalEyebrow: "法庭正在开庭",
+          finalHeading: "准备好看看究竟是谁的错了吗？",
+          finalSub: "别再反复拉扯了。立刻进入 AI 恋爱法庭，10秒拿到公正判决。",
+          finalCta: "立即开始裁决",
+          copyLinkBtn: "复制中文专属链接",
+          copyToast: "已复制简体中文链接！",
+          footerCopy: "© 2026 VERDICT AI • 恋爱大法官。仅供情侣娱乐消遣。",
+          cases: [
+            {
+              tab: "👙 给前任照片点赞",
+              caseId: "案号 #0419 • 已宣判",
+              stamp: "男方 — 有罪",
+              both: false,
+              title: "考古级前任主页翻旧账惨案",
+              leftLabel: "男方责任：82%",
+              rightLabel: "女方责任：18%",
+              leftPct: 82,
+              rightPct: 18,
+              side1Role: "男方辩词",
+              side1Text: "手滑误触历史动态",
+              side2Role: "女方指控",
+              side2Text: "具备基本的福尔摩斯直觉",
+              roast: "给三周前的前任比基尼照点赞，至少得往下划过20条动态。这根本不是刷信息流意外，而是一场蓄谋已久的考古发掘行动。哥们为了一个双击，正在速通单身结局。",
+              penaltyLabel: "对男方的法庭惩罚",
+              penaltyText: "立刻翻开手机相册，像被FBI盯着一样，把所有比这段恋情还老的旧截图全部删干净。",
+              quote: "“兄弟这是在前任主页里搞深度洞穴探险呢。”"
+            },
+            {
+              tab: "📱 已读不回6小时",
+              caseId: "案号 #0892 • 已宣判",
+              stamp: "男方 — 有罪",
+              both: false,
+              title: "6小时失联重罪案",
+              leftLabel: "男方责任：78%",
+              rightLabel: "女方责任：22%",
+              leftPct: 78,
+              rightPct: 22,
+              side1Role: "男方辩词",
+              side1Text: "正和兄弟开黑忙着呢",
+              side2Role: "女方指控",
+              side2Text: "2小时前刚看他发了动态",
+              roast: "嘴上说“忙到没空回消息”，转头却在动态里发搞笑图，这属于一级伪证罪。你的大拇指明明很健康，只是对她失灵了。",
+              penaltyLabel: "对男方的法庭惩罚",
+              penaltyText: "未来48小时内必须3分钟内秒回，明天再给她带一杯最爱的冰咖啡。",
+              quote: "“忙到没空回她，闲到有空发动态。”"
+            },
+            {
+              tab: "🍔 “随便吃什么”",
+              caseId: "案号 #1104 • 已宣判",
+              stamp: "女方 — 有罪",
+              both: false,
+              title: "“随便”连环否决陷阱案",
+              leftLabel: "女方责任：85%",
+              rightLabel: "男方责任：15%",
+              leftPct: 85,
+              rightPct: 15,
+              side1Role: "女方辩词",
+              side1Text: "刚好那几家都不太想吃",
+              side2Role: "男方指控",
+              side2Text: "提议了7家餐厅被连拒7次",
+              roast: "嘴上说着“我随便，你定就行”，结果连毙7个选项，这根本不是选择困难，而是披着温柔外衣的心理战。",
+              penaltyLabel: "对女方的法庭惩罚",
+              penaltyText: "接下来3次约会的餐厅全部由你来定，且不允许反悔否决。",
+              quote: "“‘随便’从来就不等于随便。”"
+            },
+            {
+              tab: "🍟 “我不饿”抢薯条",
+              caseId: "案号 #1248 • 已宣判",
+              stamp: "女方 — 有罪",
+              both: false,
+              title: "大号薯条特大盗窃案",
+              leftLabel: "女方责任：91%",
+              rightLabel: "男方责任：9%",
+              leftPct: 91,
+              rightPct: 9,
+              side1Role: "女方辩词",
+              side1Text: "我就只吃了“几口”而已",
+              side2Role: "男方指控",
+              side2Text: "问了两遍要不要单点一份都说不要",
+              roast: "先拒绝自己单点薯条，然后把人家大号薯条吃掉65%，这已构成蓄谋已久的美食抢劫罪。",
+              penaltyLabel: "对女方的法庭惩罚",
+              penaltyText: "下次吃快餐时，必须专门为他单点一份超大号薯条作为补偿。",
+              quote: "“她说‘只吃一根’，最后只剩盐粒。”"
+            },
+            {
+              tab: "📺 偷跑追剧背叛案",
+              caseId: "案号 #1530 • 已宣判",
+              stamp: "男方 — 有罪",
+              both: false,
+              title: "未经授权抢先追剧案",
+              leftLabel: "男方责任：94%",
+              rightLabel: "女方责任：6%",
+              leftPct: 94,
+              rightPct: 6,
+              side1Role: "男方辩词",
+              side1Text: "迷迷糊糊自动播放下一集了",
+              side2Role: "女方指控",
+              side2Text: "把“我们一起追的剧”偷看了3集",
+              roast: "自动播放可不会帮你点两次“继续观看”。一个人偷看共同追的剧，属于情感叛国罪。",
+              penaltyLabel: "对男方的法庭惩罚",
+              penaltyText: "陪她重看这3集，并且在每个剧情反转处都必须演出真情实感的震惊。",
+              quote: "“在共同追剧清单里出轨，不可原谅。”"
+            },
+            {
+              tab: "🎂 忘记纪念日",
+              caseId: "案号 #1799 • 已宣判",
+              stamp: "男方 — 有罪",
+              both: false,
+              title: "灾难级日历失灵惨案",
+              leftLabel: "男方责任：96%",
+              rightLabel: "女方责任：4%",
+              leftPct: 96,
+              rightPct: 4,
+              side1Role: "男方辩词",
+              side1Text: "我以为是下周二来着",
+              side2Role: "女方指控",
+              side2Text: "连续两周明示暗示了好多次",
+              roast: "智能手机有日历、提醒和闹钟。连续14天明显暗示还能忘掉纪念日，属于最高警戒级重罪。",
+              penaltyLabel: "对男方的法庭惩罚",
+              penaltyText: "本周末安排一场完整的惊喜补救晚餐——鲜花、订座、手写道歉卡缺一不可。",
+              quote: "“96%有罪。剩下的4%纯粹是同情分。”"
+            },
+            {
+              tab: "🌙 凌晨2点“普通朋友”",
+              caseId: "案号 #2014 • 已宣判",
+              stamp: "男方 — 有罪",
+              both: false,
+              title: "可疑的凌晨2点弹窗案",
+              leftLabel: "男方责任：88%",
+              rightLabel: "女方责任：12%",
+              leftPct: 88,
+              rightPct: 12,
+              side1Role: "男方辩词",
+              side1Text: "她只是问我一点修车建议",
+              side2Role: "女方指控",
+              side2Text: "他什么时候成24小时道路救援了？",
+              roast: "没人会在凌晨2点14分发三个爱心表情来“咨询修车”。本庭驳回修车工辩护。",
+              penaltyLabel: "对男方的法庭惩罚",
+              penaltyText: "全面透明核查，并严格执行“禁止深夜兼职修车工”宵禁令。",
+              quote: "“专业道路救援都比这哥们下班早。”"
+            },
+            {
+              tab: "🧊 倔强冷战 (50/50)",
+              caseId: "案号 #2550 • 已宣判",
+              stamp: "双方 — 有罪",
+              both: true,
+              title: "双向倔强冷战对峙案",
+              leftLabel: "男方责任：50%",
+              rightLabel: "女方责任：50%",
+              leftPct: 50,
+              rightPct: 50,
+              side1Role: "男方辩词",
+              side1Text: "等她先开口道歉",
+              side2Role: "女方指控",
+              side2Text: "等他先开口道歉",
+              roast: "你们俩甚至都不记得4小时前到底为什么吵起来了。你们都在保护自尊心，而不是这段感情。",
+              penaltyLabel: "对双方的法庭惩罚",
+              penaltyText: "数到3同时说出“对不起，我爱你”，然后一起点份披萨和好。",
+              quote: "“两颗自尊心进场，零个赢家离场。”"
+            }
+          ]
+        },
+
+        "zh-TW": {
+          metaTitle: "VERDICT AI — 戀愛大法官 • 情感法庭",
+          brandSubtitle: "戀愛大法官 • 情感法庭",
+          navDemo: "現場案例",
+          navHow: "怎麼玩",
+          navFaq: "常見問題",
+          navCta: "立即開庭",
+          heroBadge: "AI 戀愛法庭 • 專治情侶吵架",
+          heroTitle1: "10秒終結情侶吵架，",
+          heroTitleHighlight: "AI大法官當場宣判。",
+          heroSub: "各執一詞吵不完？把雙方經過交給毒舌又公正的AI法官，10秒給出精準責任比例、犀利法庭銳評與爆笑懲罰。",
+          heroCtaPrimary: "進入 AI 戀愛法庭",
+          heroCtaSecondary: "查看爆笑判例",
+          trust1: "10秒即時宣判",
+          trust2: "100% 公正裁決",
+          trust3: "一鍵分享判決卡片",
+          cardSound: "⚖️ 官方判決",
+          heroCardStamp: "男方 — 有罪",
+          heroCardTitle: "考古級前任主頁翻舊帳慘案",
+          heroCardLeftLabel: "男方責任：82%",
+          heroCardRightLabel: "女方責任：18%",
+          heroCardSide1Role: "男方辯詞",
+          heroCardSide1Text: "手滑誤觸歷史貼文",
+          heroCardSide2Role: "女方指控",
+          heroCardSide2Text: "具備基本的福爾摩斯直覺",
+          heroCardRoast: "幫三週前的前任比基尼照按讚，至少得往下滑過20篇貼文。這根本不是滑動態意外，而是一場蓄謀已久的考古發掘行動。哥們為了一個雙擊，正在速通單身結局。",
+          heroCardPenaltyLabel: "對男方的法庭懲罰",
+          heroCardPenaltyText: "立刻翻開手機相簿，像被FBI盯著一樣，把所有比這段戀情還舊的截圖全部刪乾淨。",
+          heroCardQuote: "「兄弟這是在前任主頁裡搞深度洞穴探險呢。」",
+          demoEyebrow: "互動庭審演示",
+          demoHeading: "看看 AI 法官怎麼判",
+          demoSub: "點擊下方真實情侶吵架案例，體驗 VERDICT AI 的精準分鍋與毒舌判決。",
+          randomCaseBtn: "🎲 隨機抽案",
+          demoCta: "立即裁決我們的吵架",
+          howEyebrow: "簡單又扎心",
+          howHeading: "AI 戀愛法庭開庭三步驟",
+          step1Title: "雙方陳述",
+          step1Desc: "15秒輸入吵架經過，不用寫長篇大論，直接把雙方的委屈和藉口原樣端上法庭。",
+          step2Title: "AI 法官落槌分析",
+          step2Desc: "AI 法官當場敲槌，給出精確到1%的責任比例、一針見血的法庭銳評與專屬懲罰。",
+          step3Title: "取得責任比例與判決",
+          step3Desc: "儲存高質感判決卡片，直接發 Instagram、Threads 或 LINE 群組。",
+          faqEyebrow: "常見問題",
+          faqHeading: "開庭前你可能想問",
+          faq1Q: "AI 法官真的公正不偏心嗎？",
+          faq1A: "絕對公正。AI 法官只看邏輯、雙標程度與事實本身，不管誰先告狀，男女雙方都會被一視同仁地精準吐槽。",
+          faq2Q: "我們的吵架內容會保密嗎？",
+          faq2A: "100% 保密。你們提交的文字僅用於當場生成判決結果，除非你自己主動儲存分享判決卡片，否則絕不會公開。",
+          faq3Q: "支援哪些語言？",
+          faq3A: "支援繁體中文、簡體中文、英語、日語與韓語共5種語言，隨時可在頂部🌐選單中切換。",
+          faq4Q: "判決結果可以分享給朋友嗎？",
+          faq4A: "當然可以！每次宣判都會呈現直式高顏值判決卡片，方便直接發 Instagram、Threads 或 LINE。",
+          finalEyebrow: "法庭正在開庭",
+          finalHeading: "準備好看看究竟是誰的錯了嗎？",
+          finalSub: "別再鬼打牆吵架了。立刻進入 AI 戀愛法庭，10秒拿到公正判決。",
+          finalCta: "立即開始裁決",
+          copyLinkBtn: "複製繁體中文連結",
+          copyToast: "已複製繁體中文連結！",
+          footerCopy: "© 2026 VERDICT AI • 戀愛大法官。僅供情侶娛樂消遣。",
+          cases: [
+            {
+              tab: "👙 幫前任照片按讚",
+              caseId: "案號 #0419 • 已宣判",
+              stamp: "男方 — 有罪",
+              both: false,
+              title: "考古級前任主頁翻舊帳慘案",
+              leftLabel: "男方責任：82%",
+              rightLabel: "女方責任：18%",
+              leftPct: 82,
+              rightPct: 18,
+              side1Role: "男方辯詞",
+              side1Text: "手滑誤觸歷史貼文",
+              side2Role: "女方指控",
+              side2Text: "具備基本的福爾摩斯直覺",
+              roast: "幫三週前的前任比基尼照按讚，至少得往下滑過20篇貼文。這根本不是滑動態意外，而是一場蓄謀已久的考古發掘行動。哥們為了一個雙擊，正在速通單身結局。",
+              penaltyLabel: "對男方的法庭懲罰",
+              penaltyText: "立刻翻開手機相簿，像被FBI盯著一樣，把所有比這段戀情還舊的截圖全部刪乾淨。",
+              quote: "「兄弟這是在前任主頁裡搞深度洞穴探險呢。」"
+            },
+            {
+              tab: "📱 已讀不回6小時",
+              caseId: "案號 #0892 • 已宣判",
+              stamp: "男方 — 有罪",
+              both: false,
+              title: "6小時已讀不回重罪案",
+              leftLabel: "男方責任：78%",
+              rightLabel: "女方責任：22%",
+              leftPct: 78,
+              rightPct: 22,
+              side1Role: "男方辯詞",
+              side1Text: "忙著跟兄弟打遊戲",
+              side2Role: "女方指控",
+              side2Text: "2小時前才看他發了 IG 限動",
+              roast: "宣稱「沒時間回訊息」卻在限時動態發迷因，這屬於一級偽證罪。你的大拇指明明很健康，只是對她失靈了。",
+              penaltyLabel: "對男方的法庭懲罰",
+              penaltyText: "未來48小時內必須3分鐘內回覆，明天再帶她最愛的冰咖啡賠罪。",
+              quote: "「忙到沒空回她，閒到有空發限動。」"
+            },
+            {
+              tab: "🍔 「隨便吃什麼」",
+              caseId: "案號 #1104 • 已宣判",
+              stamp: "女方 — 有罪",
+              both: false,
+              title: "「隨便」連環否決陷阱案",
+              leftLabel: "女方責任：85%",
+              rightLabel: "男方責任：15%",
+              leftPct: 85,
+              rightPct: 15,
+              side1Role: "女方辯詞",
+              side1Text: "剛好那幾家都沒fu",
+              side2Role: "男方指控",
+              side2Text: "提議了7家餐廳被連拒7次",
+              roast: "嘴上說「我隨便，你決定」，結果連續否決7個選項，這根本是偽裝成選擇困難的心理戰。",
+              penaltyLabel: "對女方的法庭懲罰",
+              penaltyText: "接下來3次約會的餐廳全部由你決定，且不准反悔否決。",
+              quote: "「『隨便』從來就不代表隨便。」"
+            },
+            {
+              tab: "🍟 「我不餓」搶薯條",
+              caseId: "案號 #1248 • 已宣判",
+              stamp: "女方 — 有罪",
+              both: false,
+              title: "大薯條特大竊盜案",
+              leftLabel: "女方責任：91%",
+              rightLabel: "男方責任：9%",
+              leftPct: 91,
+              rightPct: 9,
+              side1Role: "女方辯詞",
+              side1Text: "我只吃了「幾口」而已",
+              side2Role: "男方指控",
+              side2Text: "問了兩次要不要單點都說不要",
+              roast: "先拒絕自己點薯條，再吃掉對方大薯的65%，這已構成預謀性的美食搶劫罪。",
+              penaltyLabel: "對女方的法庭懲罰",
+              penaltyText: "下次吃速食時，必須單獨為他加點一份超大薯條作為補償。",
+              quote: "「她說『只吃一根』，最後只剩鹽巴。」"
+            },
+            {
+              tab: "📺 偷跑追劇背叛案",
+              caseId: "案號 #1530 • 已宣判",
+              stamp: "男方 — 有罪",
+              both: false,
+              title: "未經授權搶先追劇案",
+              leftLabel: "男方責任：94%",
+              rightLabel: "女方責任：6%",
+              leftPct: 94,
+              rightPct: 6,
+              side1Role: "男方辯詞",
+              side1Text: "半夢半醒間自動播放了",
+              side2Role: "女方指控",
+              side2Text: "把「我們一起追的劇」偷看了3集",
+              roast: "自動播放可不會幫你按兩次「還在看嗎？」。自己偷看共同追的劇，屬於情感叛國罪。",
+              penaltyLabel: "對男方的法庭懲罰",
+              penaltyText: "陪她重看這3集，並在每個劇情反轉處演出發自內心的震驚。",
+              quote: "「在共同片單裡出軌，罪無可赦。」"
+            },
+            {
+              tab: "🎂 忘記紀念日",
+              caseId: "案號 #1799 • 已宣判",
+              stamp: "男方 — 有罪",
+              both: false,
+              title: "災難級行事曆失靈案",
+              leftLabel: "男方責任：96%",
+              rightLabel: "女方責任：4%",
+              leftPct: 96,
+              rightPct: 4,
+              side1Role: "男方辯詞",
+              side1Text: "我以為是下週二",
+              side2Role: "女方指控",
+              side2Text: "連續兩週瘋狂給提示",
+              roast: "智慧型手機有行事曆、提醒和鬧鐘。連續14天明顯提示還能忘記紀念日，屬於最高警戒重罪。",
+              penaltyLabel: "對男方的法庭懲罰",
+              penaltyText: "本週末策劃一場完整的驚喜補救晚餐——鮮花、訂位、手寫道歉卡缺一不可。",
+              quote: "「96%有罪。剩下的4%只是同情。」"
+            },
+            {
+              tab: "🌙 凌晨2點「只是朋友」",
+              caseId: "案號 #2014 • 已宣判",
+              stamp: "男方 — 有罪",
+              both: false,
+              title: "可疑的凌晨2點通知案",
+              leftLabel: "男方責任：88%",
+              rightLabel: "女方責任：12%",
+              leftPct: 88,
+              rightPct: 12,
+              side1Role: "男方辯詞",
+              side1Text: "她只是問我修車建議",
+              side2Role: "女方指控",
+              side2Text: "他什麼時候變24小時道路救援了？",
+              roast: "沒有人會在凌晨2點14分傳三個愛心貼圖來「問修車」。本庭駁回修車工辯護。",
+              penaltyLabel: "對男方的法庭懲罰",
+              penaltyText: "全面透明檢查，並嚴格執行「禁止深夜兼職修車工」宵禁令。",
+              quote: "「專業道路救援都比這哥們早打烊。」"
+            },
+            {
+              tab: "🧊 倔強冷戰 (50/50)",
+              caseId: "案號 #2550 • 已宣判",
+              stamp: "雙方 — 有罪",
+              both: true,
+              title: "雙向倔強冷戰對峙案",
+              leftLabel: "男方責任：50%",
+              rightLabel: "女方責任：50%",
+              leftPct: 50,
+              rightPct: 50,
+              side1Role: "男方辯詞",
+              side1Text: "等她先道歉",
+              side2Role: "女方指控",
+              side2Text: "等他先道歉",
+              roast: "你們倆根本連4小時前為什麼吵架都忘了。你們都在保護面子，而不是這段感情。",
+              penaltyLabel: "對雙方的法庭懲罰",
+              penaltyText: "數到3同時說出「對不起，我愛你」，然後一起叫披薩和好。",
+              quote: "「兩個面子進場，零個贏家離場。」"
+            }
+          ]
+        }
+      };
+
+      let currentLang = "en";
+      let currentCaseIndex = 0;
+      let toastTimer = null;
+
+      function normalizeLang(raw) {
+        if (!raw) return null;
+        const lower = String(raw).trim().toLowerCase();
+        if (lower === "en" || lower.startsWith("en-")) return "en";
+        if (lower === "ja" || lower === "jp" || lower.startsWith("ja-")) return "ja";
+        if (lower === "ko" || lower === "kr" || lower.startsWith("ko-")) return "ko";
+        if (
+          lower === "tw" ||
+          lower === "hk" ||
+          lower === "zh-tw" ||
+          lower === "zh-hk" ||
+          lower === "zh-mo" ||
+          lower === "zh-hant"
+        ) {
+          return "zh-TW";
+        }
+        if (
+          lower === "zh" ||
+          lower === "cn" ||
+          lower === "zh-cn" ||
+          lower === "zh-sg" ||
+          lower === "zh-hans" ||
+          lower.startsWith("zh")
+        ) {
+          return "zh-CN";
+        }
+        return null;
+      }
+
+      function detectInitialLanguage() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const paramLang = normalizeLang(params.get("lang"));
+          if (paramLang) return paramLang;
+        } catch (e) {}
+
+        try {
+          const saved = normalizeLang(window.localStorage.getItem(STORAGE_KEY));
+          if (saved) return saved;
+        } catch (e) {}
+
+        try {
+          const langs =
+            Array.isArray(navigator.languages) && navigator.languages.length
+              ? navigator.languages
+              : [navigator.language || "en"];
+          for (let i = 0; i < langs.length; i++) {
+            const matched = normalizeLang(langs[i]);
+            if (matched) return matched;
+          }
+        } catch (e) {}
+
+        return "en";
+      }
+
+      function updateVerdictLinks() {
+        const target = VERDICT_SITE_URL + "?lang=" + encodeURIComponent(currentLang);
+        document.querySelectorAll('[data-verdict-link="true"]').forEach(function (link) {
+          link.setAttribute("href", target);
+        });
+      }
+
+      function selectCase(index) {
+        const cases = i18n[currentLang].cases;
+        if (!cases || !cases[index]) return;
+        currentCaseIndex = index;
+        const c = cases[index];
+
+        document.querySelectorAll(".case-tab").forEach(function (tab, idx) {
+          tab.classList.toggle("active", idx === index);
+        });
+
+        const stampEl = document.getElementById("demo-stamp");
+        if (stampEl) {
+          stampEl.classList.remove("stamp-animate");
+          stampEl.classList.toggle("stamp-both", Boolean(c.both));
+          void stampEl.offsetWidth;
+          stampEl.textContent = c.stamp;
+          stampEl.classList.add("stamp-animate");
+        }
+
+        document.getElementById("demo-case-id").textContent = c.caseId;
+        document.getElementById("demo-title").textContent = c.title;
+        document.getElementById("demo-left-label").textContent = c.leftLabel;
+        document.getElementById("demo-right-label").textContent = c.rightLabel;
+        document.getElementById("demo-left-bar").style.width = c.leftPct + "%";
+        document.getElementById("demo-right-bar").style.width = c.rightPct + "%";
+        document.getElementById("demo-side1-role").textContent = c.side1Role;
+        document.getElementById("demo-side1-text").textContent = c.side1Text;
+        document.getElementById("demo-side2-role").textContent = c.side2Role;
+        document.getElementById("demo-side2-text").textContent = c.side2Text;
+        document.getElementById("demo-roast").textContent = c.roast;
+        document.getElementById("demo-penalty-label").textContent = c.penaltyLabel;
+        document.getElementById("demo-penalty-text").textContent = c.penaltyText;
+        document.getElementById("demo-quote").textContent = c.quote;
+      }
+
+      function selectRandomCase() {
+        const total = i18n[currentLang].cases.length;
+        if (total <= 1) return;
+        let next = currentCaseIndex;
+        while (next === currentCaseIndex) {
+          next = Math.floor(Math.random() * total);
+        }
+        selectCase(next);
+      }
+
+      function setLanguage(lang, options) {
+        const opts = options || {};
+        const normalized = normalizeLang(lang) || "en";
+        if (!i18n[normalized]) return;
+
+        currentLang = normalized;
+        document.documentElement.lang = normalized;
+
+        const dict = i18n[normalized];
+        document.title = dict.metaTitle;
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        const labelEl = document.getElementById("current-lang-label");
+        if (labelEl) labelEl.textContent = langShortLabels[normalized] || "EN";
+
+        const badgeEl = document.getElementById("copy-link-badge");
+        if (badgeEl) badgeEl.textContent = "?lang=" + normalized;
+
+        document.querySelectorAll(".lang-option").forEach(function (opt) {
+          opt.classList.toggle("active", opt.getAttribute("data-lang") === normalized);
+        });
+
+        const tabEls = document.querySelectorAll(".case-tab");
+        dict.cases.forEach(function (c, idx) {
+          if (tabEls[idx]) tabEls[idx].textContent = c.tab;
+        });
+
+        selectCase(currentCaseIndex);
+        updateVerdictLinks();
+
+        if (opts.persist) {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, normalized);
+          } catch (e) {}
+        }
+
+        if (opts.updateUrl) {
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set("lang", normalized);
+            window.history.replaceState({}, "", url.toString());
+          } catch (e) {}
+        }
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2300);
+      }
+
+      function copyLocalizedLink() {
+        let shareUrl = VERDICT_SITE_URL + "?lang=" + currentLang;
+        try {
+          if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+            const u = new URL(window.location.href);
+            u.searchParams.set("lang", currentLang);
+            shareUrl = u.toString();
+          }
+        } catch (e) {}
+
+        let copied = false;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(shareUrl).catch(function () {});
+            copied = true;
+          }
+        } catch (e) {}
+
+        if (!copied) {
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = shareUrl;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          } catch (e) {}
+        }
+
+        showToast(i18n[currentLang].copyToast + " (?lang=" + currentLang + ")");
+      }
+
+      function init() {
+        const langBtn = document.getElementById("lang-btn");
+        const langMenu = document.getElementById("lang-menu");
+        const langWrapper = document.getElementById("lang-wrapper");
+
+        if (langBtn && langMenu) {
+          langBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            const open = langMenu.classList.toggle("open");
+            langBtn.setAttribute("aria-expanded", String(open));
+          });
+
+          langMenu.addEventListener("click", function (e) {
+            const opt = e.target.closest(".lang-option");
+            if (!opt) return;
+            setLanguage(opt.getAttribute("data-lang"), { persist: true, updateUrl: true });
+            langMenu.classList.remove("open");
+            langBtn.setAttribute("aria-expanded", "false");
+          });
+        }
+
+        document.addEventListener("click", function (e) {
+          if (langWrapper && langMenu && !langWrapper.contains(e.target)) {
+            langMenu.classList.remove("open");
+            if (langBtn) langBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        document.querySelectorAll("[data-footer-lang]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            setLanguage(btn.getAttribute("data-footer-lang"), { persist: true, updateUrl: true });
+          });
+        });
+
+        const scrollDemoBtn = document.getElementById("scroll-demo-btn");
+        if (scrollDemoBtn) {
+          scrollDemoBtn.addEventListener("click", function () {
+            const demo = document.getElementById("demo");
+            if (demo) demo.scrollIntoView({ behavior: "smooth" });
+          });
+        }
+
+        const caseTabs = document.getElementById("case-tabs");
+        if (caseTabs) {
+          caseTabs.addEventListener("click", function (e) {
+            if (e.target.closest("#random-case-btn")) {
+              selectRandomCase();
+              return;
+            }
+            const tab = e.target.closest(".case-tab");
+            if (tab) {
+              const idx = parseInt(tab.getAttribute("data-case"), 10);
+              if (!isNaN(idx)) selectCase(idx);
+            }
+          });
+        }
+
+        const faqList = document.getElementById("faq-list");
+        if (faqList) {
+          faqList.addEventListener("click", function (e) {
+            const btn = e.target.closest(".faq-btn");
+            if (!btn) return;
+            const item = btn.closest(".faq-item");
+            const icon = btn.querySelector(".faq-icon");
+            if (!item || !icon) return;
+            const isOpen = item.classList.toggle("open");
+            icon.textContent = isOpen ? "−" : "+";
+          });
+        }
+
+        const copyBtn = document.getElementById("copy-link-btn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", copyLocalizedLink);
+        }
+
+        setLanguage(detectInitialLanguage(), { persist: false, updateUrl: false });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
